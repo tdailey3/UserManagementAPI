@@ -1,0 +1,43 @@
+
+[2025-08-17 15:47:42.224 UTC] Request: GET /records
+[2025-08-17 15:47:42.224 UTC] Response Status: 200
+[2025-08-17 15:47:42.224 UTC] Response Body: [{"id":1,"recordName":"First Record","content":"This is the first record.","modifiedDate":"2025-08-17T15:47:31.2836532Z"},{"id":2,"recordName":"Second Record","content":"This is the second record.","modifiedDate":"2025-08-17T15:47:31.2837583Z"}]
+
+[2025-08-17 15:48:42.996 UTC] Request: GET /records/8
+[2025-08-17 15:48:42.996 UTC] Response Status: 404
+[2025-08-17 15:48:42.996 UTC] Response Body: "Record with ID 8 not found."
+
+[2025-08-17 15:48:52.610 UTC] Request: POST /records
+[2025-08-17 15:48:52.610 UTC] Request Body: {
+  "Id": 1,
+  "RecordName": "Sample Record",
+  "Content": "This is a test record.",
+  "ModifiedDate": "2025-08-13T00:00:00Z"
+}
+[2025-08-17 15:48:52.610 UTC] Response Status: 201
+[2025-08-17 15:48:52.610 UTC] Response Body: {"id":3,"recordName":"Sample Record","content":"This is a test record.","modifiedDate":"2025-08-17T15:48:52.6169843Z"}
+
+[2025-08-17 15:49:00.205 UTC] Request: GET /records/2
+[2025-08-17 15:49:00.205 UTC] Response Status: 200
+[2025-08-17 15:49:00.205 UTC] Response Body: {"id":2,"recordName":"Second Record","content":"This is the second record.","modifiedDate":"2025-08-17T15:47:31.2837583Z"}
+
+[2025-08-17 15:49:25.097 UTC] Request: PUT /records/2
+[2025-08-17 15:49:25.097 UTC] Request Body: {
+  "RecordName": "Updated Record",
+  "Content": "Updated content.",
+  "ModifiedDate": "2025-08-13T00:00:00Z"
+}
+[2025-08-17 15:49:25.097 UTC] Response Status: 200
+[2025-08-17 15:49:25.097 UTC] Response Body: {"id":2,"recordName":"Updated Record","content":"Updated content.","modifiedDate":"2025-08-17T15:49:25.0983531Z"}
+
+[2025-08-17 15:49:33.340 UTC] Request: GET /records?search=sample
+[2025-08-17 15:49:33.340 UTC] Response Status: 200
+[2025-08-17 15:49:33.340 UTC] Response Body: [{"id":3,"recordName":"Sample Record","content":"This is a test record.","modifiedDate":"2025-08-17T15:48:52.6169843Z"}]
+
+[2025-08-17 15:49:48.596 UTC] Request: DELETE /records/1
+[2025-08-17 15:49:48.596 UTC] Response Status: 200
+[2025-08-17 15:49:48.596 UTC] Response Body: {"id":1,"recordName":"First Record","content":"This is the first record.","modifiedDate":"2025-08-17T15:47:31.2836532Z"}
+
+[2025-08-17 15:49:55.855 UTC] Request: GET /records
+[2025-08-17 15:49:55.855 UTC] Response Status: 200
+[2025-08-17 15:49:55.855 UTC] Response Body: [{"id":2,"recordName":"Updated Record","content":"Updated content.","modifiedDate":"2025-08-17T15:49:25.0983531Z"},{"id":3,"recordName":"Sample Record","content":"This is a test record.","modifiedDate":"2025-08-17T15:48:52.6169843Z"}]

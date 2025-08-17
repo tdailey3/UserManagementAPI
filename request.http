@@ -1,0 +1,48 @@
+### Get all records
+GET http://localhost:5023/records
+Authorization: Bearer VALID_TOKEN
+
+
+### Get all records invalid token
+GET http://localhost:5023/records
+Authorization: Bearer INVALID_TOKEN
+
+### Get record by Id
+GET http://localhost:5023/records/2
+Authorization: Bearer VALID_TOKEN
+
+### Get records by search term
+GET http://localhost:5023/records?search=sample
+Authorization: Bearer VALID_TOKEN
+
+### Create a new record
+POST http://localhost:5023/records
+Content-Type: application/json
+Authorization: Bearer VALID_TOKEN
+
+{
+  "Id": 1,
+  "RecordName": "Sample Record",
+  "Content": "This is a test record.",
+  "ModifiedDate": "2025-08-13T00:00:00Z"
+}
+
+### Update a record
+PUT http://localhost:5023/records/2
+Content-Type: application/json
+Authorization: Bearer VALID_TOKEN
+
+{
+  "RecordName": "Updated Record",
+  "Content": "Updated content.",
+  "ModifiedDate": "2025-08-13T00:00:00Z"
+}
+
+### Delete a record
+DELETE http://localhost:5023/records/1
+Authorization: Bearer VALID_TOKEN
+
+
+### Get exception handling test
+GET http://localhost:5023/throw
+Authorization: Bearer VALID_TOKEN
